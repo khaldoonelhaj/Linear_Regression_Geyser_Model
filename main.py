@@ -2,6 +2,7 @@
 #this is just to demonstrate gradient descent
 
 from pathlib import Path
+import matplotlib.pyplot as plt
 
 from numpy import *
 
@@ -39,10 +40,19 @@ def run():
     learning_rate = 0.0001
     initial_b = 0 # initial y-intercept guess
     initial_m = 0 # initial slope guess
-    num_iterations = 1000
+    num_iterations = 400000
     print("Starting gradient descent at b = {0}, m = {1}, error = {2}".format(initial_b, initial_m, compute_error_for_line_given_points(initial_b, initial_m, points)))
     print("Running...")
     [b, m] = gradient_descent_runner(points, initial_b, initial_m, learning_rate, num_iterations)
+    plt.scatter(points[:, 0], points[:, 1], label = "Observed Data")
+    x_line = linspace(min(points[:, 0]), max(points[:, 0]), 100)
+    y_line = m * x_line + b
+    plt.plot(x_line, y_line, color='red', label = "Fitted Line")
+    plt.xlabel("Eruption Duration in Minutes")
+    plt.ylabel("Waiting Time in Minutes")
+    plt.legend()
+    plt.title("Linear Regression using Gradient Descent")
+    plt.show()
     print("After {0} iterations b = {1}, m = {2}, error = {3}".format(num_iterations, b, m, compute_error_for_line_given_points(b, m, points)))
 
 if __name__ == '__main__':
