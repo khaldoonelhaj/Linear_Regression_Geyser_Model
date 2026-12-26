@@ -3,8 +3,6 @@
 
 from numpy import *
 
-# y = mx + b
-# m is slope, b is y-intercept
 def compute_error_for_line_given_points(b, m, points):
     totalError = 0
     for i in range(0, len(points)):
@@ -34,7 +32,7 @@ def gradient_descent_runner(points, starting_b, starting_m, learning_rate, num_i
     return [b, m]
 
 def run():
-    points = genfromtxt("data.csv", delimiter=",")
+    points = genfromtxt("data.tsv", delimiter=",")
     learning_rate = 0.0001
     initial_b = 0 # initial y-intercept guess
     initial_m = 0 # initial slope guess
